@@ -15,7 +15,7 @@
 	<meta name="twitter:description" content="Professional photography studio offering portrait, event, and commercial photography services." />
 </svelte:head>
 
-<nav role="navigation" aria-label="Main navigation">
+<nav aria-label="Main navigation">
 	<div class="nav-container">
 		<a href="/" class="logo" aria-label="PhotoStudio Home">PhotoStudio</a>
 		<ul class="nav-links" role="menubar">
@@ -28,11 +28,11 @@
 	</div>
 </nav>
 
-<main role="main">
+<main>
 	{@render children()}
 </main>
 
-<footer role="contentinfo">
+<footer>
 	<div class="footer-content">
 		<div class="footer-section">
 			<h3>PhotoStudio</h3>
