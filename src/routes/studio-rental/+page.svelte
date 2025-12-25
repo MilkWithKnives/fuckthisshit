@@ -110,20 +110,20 @@
 	<section style="margin-bottom: 5rem;">
 		<h2 style="text-align: center; margin-bottom: 3rem;">Rental Packages</h2>
 		<div class="grid grid-3">
-			{#each rentalPackages as package}
+			{#each rentalPackages as pkg}
 				<div class="rental-card">
 					<div class="rental-header">
-						<h3>{package.title}</h3>
-						<div class="rental-price">{package.price}</div>
+						<h3>{pkg.title}</h3>
+						<div class="rental-price">{pkg.price}</div>
 						<div class="rental-duration">
-							{package.duration || package.minDuration}
+							{pkg.duration || pkg.minDuration}
 						</div>
 					</div>
-					<p class="rental-description">{package.description}</p>
+					<p class="rental-description">{pkg.description}</p>
 					<div class="rental-includes">
 						<strong>Includes:</strong>
 						<ul>
-							{#each package.includes as item}
+							{#each pkg.includes as item}
 								<li>✓ {item}</li>
 							{/each}
 						</ul>

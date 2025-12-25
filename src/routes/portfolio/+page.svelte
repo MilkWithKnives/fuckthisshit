@@ -55,7 +55,10 @@
 </script>
 
 <svelte:head>
-	<title>Portfolio - Professional Photography Studio</title>
+	<title>Portfolio - Professional Photography Studio | PhotoStudio</title>
+	<meta name="description" content="Explore our portfolio of professional photography including portraits, events, and commercial work. High-quality photography services for all occasions." />
+	<meta property="og:title" content="Photography Portfolio - PhotoStudio" />
+	<meta property="og:description" content="Explore our portfolio of professional photography including portraits, events, and commercial work." />
 </svelte:head>
 
 <div class="container">
@@ -65,11 +68,13 @@
 	</p>
 
 	<!-- Category Filter -->
-	<div style="text-align: center; margin-bottom: 3rem;">
+	<nav aria-label="Portfolio filter" style="text-align: center; margin-bottom: 3rem;">
 		<button 
 			class="filter-btn" 
 			class:active={selectedCategory === 'all'}
 			onclick={() => selectedCategory = 'all'}
+			aria-label="Show all portfolio items"
+			aria-pressed={selectedCategory === 'all'}
 		>
 			All
 		</button>
@@ -78,47 +83,50 @@
 				class="filter-btn" 
 				class:active={selectedCategory === category.id}
 				onclick={() => selectedCategory = category.id}
+				aria-label="Show {category.name} portfolio items"
+				aria-pressed={selectedCategory === category.id}
 			>
 				{category.name}
 			</button>
 		{/each}
-	</div>
+	</nav>
 
 	<!-- Gallery -->
-	<div class="gallery">
+	<div class="gallery" role="list">
 		{#each filteredItems as item (item.id)}
-			<div class="gallery-item">
-				<img src={getPlaceholderImage(item.id)} alt={item.title} />
+			<article class="gallery-item" role="listitem">
+				<img src={getPlaceholderImage(item.id)} alt="{item.title} - {item.category} photography" loading="lazy" />
 				<div class="gallery-overlay">
 					<h3>{item.title}</h3>
 					<p>{item.category}</p>
 				</div>
-			</div>
+			</article>
 		{/each}
 	</div>
 
-	<section style="margin-top: 6rem; text-align: center; padding: 3rem; background-color: var(--secondary-color);">
-		<h2>Love What You See?</h2>
+	<section style="margin-top: 6rem; text-align: center; padding: 3rem; background-color: var(--secondary-color);" aria-labelledby="cta-heading">
+		<h2 id="cta-heading">Love What You See?</h2>
 		<p style="font-size: 1.2rem; margin-bottom: 2rem;">Let's create beautiful memories together</p>
-		<a href="/book-session" class="cta-button">Book Your Session</a>
+		<a href="/book-session" class="cta-button" aria-label="Book your photography session">Book Your Session</a>
 	</section>
 </div>
 
 <style>
 	.filter-btn {
 		padding: 0.75rem 1.5rem;
-		margin: 0 0.5rem;
+		margin: 0.25rem;
 		background-color: #fff;
 		border: 2px solid var(--border-color);
 		color: var(--text-color);
-		font-size: 1rem;
+		font-size: 0.9rem;
 		text-transform: uppercase;
 		letter-spacing: 1px;
 		cursor: pointer;
 		transition: all 0.3s ease;
 	}
 
-	.filter-btn:hover {
+	.filter-btn:hover,
+	.filter-btn:focus {
 		border-color: var(--accent-color);
 		color: var(--accent-color);
 	}
@@ -127,5 +135,12 @@
 		background-color: var(--accent-color);
 		border-color: var(--accent-color);
 		color: var(--primary-color);
+	}
+
+	@media (min-width: 768px) {
+		.filter-btn {
+			font-size: 1rem;
+			margin: 0 0.5rem;
+		}
 	}
 </style>

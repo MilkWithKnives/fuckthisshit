@@ -1,5 +1,8 @@
 <svelte:head>
-	<title>About - Professional Photography Studio</title>
+	<title>About Us - Professional Photography Studio | PhotoStudio</title>
+	<meta name="description" content="Learn about PhotoStudio - professional photography services with over 10 years of experience. State-of-the-art studio and equipment for all your photography needs." />
+	<meta property="og:title" content="About PhotoStudio - Professional Photography Services" />
+	<meta property="og:description" content="Professional photography services with over 10 years of experience. State-of-the-art studio and equipment." />
 </svelte:head>
 
 <div class="container">
